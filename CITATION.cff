@@ -10,6 +10,7 @@ type: software
 version: "3.0.0"
 date-released: "2026-12-23"
 license: MIT
+doi: "10.5281/zenodo.25543772"
 repository-code: "https://github.com/arjunkmadathil/PBPK-PD-VD-Platform"
 
 # Author order follows the manuscript title page.

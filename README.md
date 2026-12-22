@@ -8,6 +8,7 @@ model into one chain, and reports the clinical outcomes that follow from it.
 once, from the datasets listed below. Nothing in this repository fits anything:
 every scenario it produces is a forward simulation of an already-fitted system.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25543772.svg)](https://doi.org/10.5281/zenodo.25543772)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 This repository accompanies:
@@ -20,9 +21,10 @@ This repository accompanies:
 **Development repository:** <https://github.com/arjunkmadathil/PBPK-PD-VD-Platform>
 
 **Archived version of record:** the release corresponding to the paper is
-deposited at Zenodo. Cite the Zenodo DOI rather than the repository URL — it
-resolves permanently to the exact code described in the paper, while this
-repository may continue to develop.
+deposited at Zenodo, DOI
+[10.5281/zenodo.25543772](https://doi.org/10.5281/zenodo.25543772). Cite that
+DOI rather than the repository URL — it resolves permanently to the exact code
+described in the paper, while this repository may continue to develop.
 
 ---
 
@@ -208,6 +210,7 @@ Please cite **both** the paper and the archived software.
 > Ng TM, Kolappurath Madathil A, Hoo GSR, Wang Z, Ng OT, Vasoo S, Young B,
 > Chan ECY. *Integrated PBPK–PD–VD Simulation Platform for Antiviral Therapy*,
 > version 3.0.0. Zenodo, 2026.
+> doi:[10.5281/zenodo.25543772](https://doi.org/10.5281/zenodo.25543772)
 
 `CITATION.cff` carries the same information in machine-readable form; GitHub
 renders it as a "Cite this repository" button, and Zenodo imports the author
