@@ -1,0 +1,82 @@
+{
+  "id": "ritonavir",
+  "name": "Ritonavir (alone)",
+  "short": "Ritonavir",
+  "status_note": "Ritonavir as the antiviral on its own (no booster). Simcyp library compound SV-Ritonavir_ADAM. PD values are PLACEHOLDERS copied from nirmatrelvir (Paxlovid). No anti-SARS-CoV-2 PD parameters have been found for ritonavir alone in the literature search: its established role in Paxlovid is pharmacokinetic (CYP3A4 inhibition), which this platform already captures in the PBPK layer. Because the values are placeholders, every outcome run for this drug is marked exploratory and the PBPK page is the useful part of this entry.",
+  "pd_placeholder": true,
+  "antiviral": { "name": "Ritonavir", "simcyp_compound": "Substrate", "mw_g_per_mol": 720.9 },
+  "simcyp_version": 23,
+  "workspaces": ["ritonavir_100mg_bid.wksz"],
+  "pbpk": {
+    "engine": "simcyp",
+    "pksim": {
+      "note": "The SAME .pkml the Paxlovid entry declares, but in a different ROLE. Under Paxlovid, ritonavir is the booster and maps to 'inh'; here ritonavir IS the antiviral, so it maps to 'sub_inh' and this run CAN drive the PD-VD layer. That is the point of this declaration: it is what lets the whole PBPK-PD-VD chain run on PK-Sim instead of Simcyp, with the Simcyp ritonavir workspace above as the reference. The patch list must stay identical to the Paxlovid entry's for the same file; scripts/regression_pksim_adapter.R asserts that it does.",
+      "models": [
+        {
+          "file": "pksimmodels/ritonavir_core/Ritonavir-R1-additions-Paxlovid ritonavir 100mg BID 5d.pkml",
+          "label": "Ritonavir 100 mg BID, 5 days (OSP ritonavir model)",
+          "population": "none in the file - the single individual stored in the .pkml, unless a virtual population is built for the run",
+          "source": "Open Systems Pharmacology ritonavir model, plus our R1 additions; see pksimmodels/ritonavir_core/README.txt",
+          "compounds": [
+            {
+              "name": "Ritonavir",
+              "series": "sub_inh"
+            }
+          ],
+          "patches": [
+            {
+              "path": "**|Ritonavir|P-gp-fitted|kcat",
+              "op": "scale_by_ref",
+              "factor": 1.41,
+              "ref_path": "**|P-gp|Reference concentration",
+              "why": "Reference-concentration rescale needed after the merge into the combined atorvastatin+ritonavir model. In THIS standalone model the reference concentration is already 1.41 umol/L, so the patch is a no-op (0.7 -> 0.7) and `applied` shows it as one. It is declared anyway: if the model is ever swapped for one with a different reference concentration, the patch becomes live and visible rather than forgotten.",
+              "source": "pksimmodels/ritonavir_core/README.txt"
+            },
+            {
+              "path": "Neighborhoods|Bone_int_Bone_cell|Ritonavir|P (interstitial->intracellular)",
+              "op": "set",
+              "value": 1e-05,
+              "why": "Stops ritonavir accumulating unphysiologically in peripheral tissue (dm/min). Already 1e-05 in this .pkml.",
+              "source": "pksimmodels/ritonavir_core/README.txt"
+            },
+            {
+              "path": "Neighborhoods|Fat_int_Fat_cell|Ritonavir|P (interstitial->intracellular)",
+              "op": "set",
+              "value": 1e-05,
+              "why": "As above, fat.",
+              "source": "pksimmodels/ritonavir_core/README.txt"
+            },
+            {
+              "path": "Neighborhoods|Muscle_int_Muscle_cell|Ritonavir|P (interstitial->intracellular)",
+              "op": "set",
+              "value": 1e-05,
+              "why": "As above, muscle.",
+              "source": "pksimmodels/ritonavir_core/README.txt"
+            },
+            {
+              "path": "Neighborhoods|Skin_int_Skin_cell|Ritonavir|P (interstitial->intracellular)",
+              "op": "set",
+              "value": 1e-05,
+              "why": "As above, skin.",
+              "source": "pksimmodels/ritonavir_core/README.txt"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "standard_regimen": { "antiviral_mg": 100, "tau_h": 12, "days": 5 },
+  "pd": {
+    "target": "production",
+    "Emax": 0.999,
+    "IC50_nM": 43.6,
+    "hill": 3.16,
+    "prf": 79.3,
+    "prf_source": "PLACEHOLDER: all PD values copied from nirmatrelvir (Paxlovid) until ritonavir-specific values are entered"
+  },
+  "efficacy_reference": { "label": "in vitro EC90 (placeholder, nirmatrelvir)", "value_nM": 585 },
+  "references": [
+    "Simcyp V23 library compound SV-Ritonavir_ADAM; workspace ritonavir_100mg_bid.wksz (healthy volunteers, 100 mg)",
+    "Standard regimen shown here: 100 mg twice daily for 5 days (as the Paxlovid booster dose) - please confirm"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "paxlovid",
+  "name": "Nirmatrelvir/ritonavir (Paxlovid)",
+  "short": "Paxlovid",
+  "status_note": "Reference drug: PD-VD model fitted to the Singapore treated cohort (Ng, Kolappurath Madathil et al.).",
+  "antiviral": {
+    "name": "Nirmatrelvir",
+    "simcyp_compound": "Substrate",
+    "mw_g_per_mol": 499.5
+  },
+  "booster": {
+    "name": "Ritonavir",
+    "simcyp_compound": "Inhibitor1"
+  },
+  "simcyp_version": 23,
+  "workspaces": [
+    "GenC1.Paxlovid_FO_HV_300mg_BD__1000__new_10K.wksz"
+  ],
+  "standard_regimen": {
+    "antiviral_mg": 300,
+    "booster_mg": 100,
+    "tau_h": 12,
+    "days": 5
+  },
+  "pd": {
+    "target": "production",
+    "Emax": 0.999,
+    "IC50_nM": 43.6,
+    "hill": 3.16,
+    "prf": 79.3,
+    "prf_source": "Ng, Kolappurath Madathil et al., Table S3 (Emax, IC50, Hill fixed from in vitro; prf fitted)"
+  },
+  "pd_sets": [
+    {
+      "id": "default",
+      "label": "Nirmatrelvir - fitted (Singapore cohort)",
+      "default": true,
+      "anchor": "exposure",
+      "target": "production",
+      "Emax": 0.999,
+      "IC50_nM": 43.6,
+      "hill": 3.16,
+      "prf": 79.3,
+      "active_moiety": {
+        "species": "nirmatrelvir, plasma",
+        "surrogate": false
+      },
+      "assay_context": {
+        "cell_line": null,
+        "serum": null
+      },
+      "evidence": "clinically_fitted",
+      "cohort": "Singapore treated outpatients",
+      "fitted_with_model": "ng_reference",
+      "source": "Ng, Kolappurath Madathil et al., Table S3 (Emax, IC50, Hill fixed from in vitro; prf fitted)"
+    }
+  ],
+  "efficacy_reference": {
+    "label": "in vitro EC90",
+    "value_nM": 585
+  },
+  "references": [
+    "Ng TM, Kolappurath Madathil A, et al. Integrated PBPK-PD-VD framework (manuscript, 2026), Tables S2-S3",
+    "Ng TM, Wang Z, Chan ECY. Br J Clin Pharmacol 2024 (nirmatrelvir/ritonavir PBPK model)",
+    "FDA EUA fact sheet for Paxlovid (EC90 292 ng/mL)"
+  ]
+}

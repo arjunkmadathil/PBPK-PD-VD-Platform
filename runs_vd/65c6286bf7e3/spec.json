@@ -1,0 +1,13 @@
+{
+  "pbpk_run_dir": "runs/3b6691b9a76b",
+  "host": "DM",
+  "day_after_onset": 3,
+  "trt_len_days": 5,
+  "n": 1000,
+  "seed": 2025,
+  "label": "",
+  "incub_median": 4,
+  "incub_vary": true,
+  "pd_set": "default",
+  "model": "ng_reference"
+}

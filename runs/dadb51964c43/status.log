@@ -1,0 +1,8 @@
+12:25:36 ospsuite 13.0.1.9023, rSharp 2.0.0.9003 
+12:25:36 Loading Ritonavir-R1-additions-Paxlovid ritonavir 100mg BID 5d.pkml 
+12:25:40 Protocol: 10 x 100 mg, tau 12 h, to 168 h 
+12:25:40 Applying 5 declared patch(es) 
+12:25:40 SIMULATING 1 output(s) 
+12:25:59 Simulation finished in 19 s 
+12:25:59 Converting to hours and mg/L 
+12:25:59 DONE 

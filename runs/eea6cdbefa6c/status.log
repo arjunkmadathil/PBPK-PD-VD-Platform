@@ -1,0 +1,5 @@
+20:31:58 Initialising Simcyp V23 
+20:31:58 Loading workspace 
+20:32:10 Applying settings 
+20:32:10 SIMULATING 10 subjects 
+20:33:08 ERROR Simulate() did not complete: The licence check has failed. Check that the Simcyp licence is available (licence server or network/VPN, free seats). 

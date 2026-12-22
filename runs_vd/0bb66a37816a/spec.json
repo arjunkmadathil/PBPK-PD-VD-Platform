@@ -1,0 +1,9 @@
+{
+  "pbpk_run_dir": "runs/68cb815139a5",
+  "host": "HV",
+  "day_after_onset": 1,
+  "trt_len_days": 5,
+  "n": 10,
+  "seed": 2025,
+  "label": ""
+}

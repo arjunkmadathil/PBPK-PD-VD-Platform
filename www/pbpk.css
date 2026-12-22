@@ -1,0 +1,135 @@
+/* Paxlovid PBPK explorer: small additions on top of the studio style in cdss.css */
+
+/* scenario column | results */
+/* cdss.css gives .input-col/.main-col named grid areas, so the two-column grid must define them */
+.sim-grid{grid-template-columns:minmax(290px,330px) minmax(0,1fr);grid-template-areas:"input main"}
+@media(max-width:1000px){.sim-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"input" "main"}}
+.input-col .bslib-grid{gap:8px!important;margin-bottom:0}
+.input-col .bslib-grid .shiny-input-container{margin-bottom:8px}
+.input-col .card-body{padding:14px 14px 12px}
+.input-col .selectize-input>.item{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 18px)}
+.input-col .selectize-control.single .selectize-input{display:flex!important;align-items:center;flex-wrap:nowrap}
+.input-col .selectize-control.single .selectize-input>input{flex:0 0 2px;width:2px!important;min-width:0!important}
+.field-group{font-size:var(--fs-caps);letter-spacing:.08em;text-transform:uppercase;color:var(--studio-muted);font-weight:600;
+  margin:12px 0 6px;padding-top:10px;border-top:1px solid var(--studio-border)}
+.field-group:first-child{margin-top:0;padding-top:0;border-top:0}
+.field-group .drug-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* run controls */
+.run-estimate{font-size:var(--fs-hint);color:var(--studio-muted);margin:10px 0 8px;line-height:1.5}
+.run-estimate .cached{color:var(--studio-ok);display:block}
+.run-row{display:flex;gap:8px}.run-row .btn-primary{flex:1}
+.job-box{margin-top:10px;padding:8px 10px;border:1px solid var(--studio-border);border-left:3px solid var(--studio-blue);border-radius:0 6px 6px 0;font-size:var(--fs-hint)}
+.job-box .job-title{font-weight:600;color:var(--bs-body-color);font-size:var(--fs-label)}
+.job-box .job-msg{color:var(--studio-muted);margin-top:4px}
+.job-box .progress{height:5px;margin-top:6px;background:var(--studio-border)}
+.job-box .progress-bar{background:var(--studio-blue)}
+
+/* results */
+.plot-controls{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-end;margin:0 0 6px}
+.plot-controls .shiny-input-container{margin-bottom:4px;width:auto!important}
+.plot-controls .shiny-options-group{display:flex;gap:4px 14px;flex-wrap:wrap}
+.plot-controls .shiny-options-group .checkbox{margin:0}
+.plot-controls .form-group.shiny-input-container input[type=number]{max-width:110px}
+.figure-downloads .shiny-download-link{padding:2px 8px!important;font-size:11px!important}
+.irs--shiny .irs-bar{background:var(--studio-blue);border-color:var(--studio-blue)}
+.irs--shiny .irs-from,.irs--shiny .irs-to,.irs--shiny .irs-single{background:var(--studio-blue)}
+.shiny-file-input-progress{display:none!important}
+.obs-row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:8px}
+.obs-row .shiny-input-container{margin:0;width:auto!important;max-width:320px}
+.table-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.kv-table td:first-child{color:var(--studio-muted);width:45%}
+/* ---- header: title + icon on row 1; the two models as a segmented control on row 2 ---- */
+:root{--seg-border:rgba(130,142,156,.45);--seg-bg:rgba(130,142,156,.07)}
+.navbar{padding:14px 24px 12px!important}
+.navbar>.container-fluid{padding-left:0!important;padding-right:0!important}   /* same left edge as the page below */
+.platform-title{display:flex!important;align-items:center;gap:12px;font-size:22px!important;line-height:1.25;font-weight:650;
+  letter-spacing:-.005em;white-space:normal}
+.platform-mark{width:50px;height:50px;flex:0 0 50px;border-radius:12px;box-shadow:0 2px 8px rgba(31,95,214,.30)}
+.navbar-nav{gap:0!important;align-items:stretch;margin-left:0!important}
+.navbar .navbar-nav .nav-link{font-size:12.5px!important;padding:6px 16px!important;min-height:34px;min-width:150px;
+  justify-content:center;display:flex;align-items:center;color:var(--bs-body-color)!important;
+  background:var(--seg-bg)!important;border:1px solid var(--seg-border)!important;border-radius:0!important;box-shadow:none!important}
+.navbar .navbar-nav .nav-item:first-child .nav-link{border-radius:9px 0 0 9px!important}
+.navbar .navbar-nav .nav-item:nth-child(2) .nav-link{border-radius:0!important;border-left:0!important}
+.navbar .navbar-nav .nav-item:nth-child(3) .nav-link{border-radius:0 9px 9px 0!important;border-left:0!important}
+.navbar .navbar-nav .nav-link:hover{background:rgba(0,139,255,.10)!important}
+.navbar .navbar-nav .nav-item .nav-link.active,.navbar .navbar-nav .nav-link.active{background:var(--studio-blue)!important;
+  color:#fff!important;border-color:var(--studio-blue)!important;font-weight:600}
+.navbar .navbar-nav .nav-link.active i,.navbar .navbar-nav .nav-link.active svg{color:#fff!important}
+/* logo strip and dark-mode switch stay unboxed */
+.navbar .navbar-nav .nav-item:has(.inst-logos) .nav-link,.navbar .navbar-nav .nav-item:has(bslib-input-dark-mode) .nav-link{
+  min-width:0;background:none!important;border:0!important}
+@media(min-width:992px){
+  /* logos and theme switch centred on the whole header (title row + model row) */
+  .navbar .inst-logos{top:50%!important;transform:translateY(-50%)!important;right:70px!important}
+  .navbar bslib-input-dark-mode{top:50%!important;transform:translateY(-50%)!important}
+  .platform-title{padding-right:360px}
+}
+.inst-logos{gap:12px!important}
+.inst-logos .inst-logo{height:40px!important}.inst-logos .inst-logo[src^="ncid"]{height:44px!important}
+[data-bs-theme="dark"] .inst-logos{padding:4px 9px}
+
+/* ---- framed figures and tables ---- */
+.figure-frame,.table-frame{border:1px solid var(--studio-border);border-radius:8px;padding:12px 14px 10px;
+  background:var(--studio-panel);margin:4px 0 10px}
+.table-frame{padding:6px 10px;overflow-x:auto}
+.figure-title{font-size:var(--fs-label);font-weight:600;color:var(--bs-body-color);margin:0 0 6px;letter-spacing:.01em}
+.figure-frame .figure-downloads{border-top:1px solid var(--studio-border);padding-top:8px;margin-top:6px}
+.run-actions{display:flex;gap:8px;align-items:flex-end;padding-top:24px}
+
+/* ---- two-tier patient groups ---- */
+#vd_tier .radio,#vd_tier .form-check{margin:0 0 4px}
+#vd_tier label{font-size:var(--fs-body)!important}
+
+/* second row: each model's pages (Simulation · Runs · Details) as a bordered tab panel */
+.nav-underline:not(.navbar-nav){display:flex!important;gap:8px;padding:0;margin:2px 0 14px;border:0;
+  background:none;flex-wrap:wrap;overflow:visible}
+.nav-underline:not(.navbar-nav) .nav-link{font-size:13px!important;color:var(--bs-body-color)!important;padding:6px 16px!important;
+  border:1px solid var(--seg-border)!important;border-radius:8px!important;background:var(--seg-bg);white-space:nowrap;
+  margin:0!important;min-width:118px;min-height:34px;justify-content:center;display:flex;align-items:center}
+.nav-underline:not(.navbar-nav) .nav-link:hover{background:rgba(0,139,255,.08);border-color:rgba(0,139,255,.45)!important}
+.nav-underline:not(.navbar-nav) .nav-link.active{color:var(--studio-blue)!important;background:rgba(0,139,255,.12)!important;
+  border-color:rgba(0,139,255,.55)!important;font-weight:600}
+.nav-underline:not(.navbar-nav) .nav-link i,.nav-underline:not(.navbar-nav) .nav-link svg{margin-right:7px}
+.navbar .navbar-nav.nav-underline{border:0!important;background:none!important;padding:0!important}
+
+/* ---- compact scenario panels ---- */
+.input-col .card-body{padding:12px 14px 12px!important;gap:4px!important}   /* bslib default flex gap is ~21px */
+.input-col .bslib-grid-item{gap:4px!important}
+.input-col .shiny-input-container{margin-bottom:7px!important}
+.input-col .control-label,.input-col .shiny-input-container>label{margin-bottom:2px!important}
+.input-col .form-control,.input-col .selectize-input{min-height:30px!important;padding-top:4px!important;padding-bottom:4px!important}
+.input-col .bslib-grid{gap:6px 8px!important;margin-bottom:0!important}
+.input-col .bslib-grid .shiny-input-container{margin-bottom:5px!important}
+.input-col .field-group{margin:8px 0 5px;padding-top:8px}
+.input-col .checkbox,.input-col .radio,.input-col .form-check{margin:0 0 2px!important;min-height:0}
+.input-col .shiny-options-group{margin:0}
+.input-col .hint{margin:3px 0 6px!important;line-height:1.4}
+.input-col .group-chip{margin:2px 0 4px;padding:4px 8px}
+.input-col .irs{margin-top:-4px}
+.copyright-footer{justify-content:center!important;text-align:center;font-size:12px!important;padding:12px 16px!important}
+
+/* compact profile summary and one-line notes */
+.meta-chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
+.meta-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 8px;border:1px solid var(--seg-border);
+  border-radius:999px;background:var(--seg-bg);color:var(--bs-body-color);white-space:nowrap}
+.meta-chip i,.meta-chip svg{font-size:10px;color:var(--studio-muted)}
+.mini-note{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.35;color:var(--studio-muted);margin:2px 0 4px}
+.mini-note i,.mini-note svg{font-size:11px;margin-top:2px;flex:0 0 auto}
+.mini-note.ok{color:var(--studio-ok)}
+.mini-note.warn{color:var(--studio-warn)}
+#regimen_set .shiny-options-group{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.input-col .run-estimate{margin:8px 0 6px}
+
+/* navbar dropdown menus (unused now; kept for future menus) */
+.navbar .dropdown-menu{border:1px solid var(--studio-border);border-radius:7px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.08);
+  background:var(--studio-panel);min-width:230px}
+.navbar .dropdown-item{font-size:var(--fs-body);border-radius:5px;padding:7px 10px;color:var(--bs-body-color)}
+.navbar .dropdown-item i,.navbar .dropdown-item svg{margin-right:8px;color:var(--studio-muted)}
+.navbar .dropdown-item:hover{background:rgba(0,139,255,.06)}
+.navbar .dropdown-item.active,.navbar .dropdown-item:active{background:rgba(0,139,255,.10);color:var(--studio-blue);font-weight:600}
+.navbar .dropdown-item.active i,.navbar .dropdown-item.active svg{color:var(--studio-blue)}
+.navbar .nav-item.dropdown>.nav-link.active,.navbar .nav-item.dropdown.show>.nav-link{color:var(--studio-blue)!important;
+  border:1px solid var(--studio-blue)!important;background:rgba(0,139,255,.09)}
+pre.ws-summary{font-size:11.5px;max-height:520px;overflow:auto;background:transparent;border:0;margin:0;color:var(--bs-body-color)}

@@ -1,0 +1,108 @@
+{
+  "id": "ng_reference",
+  "label": "TCL + refractory cells + acquired immunity (Ng et al.)",
+  "class": "rtcl_acq",
+  "pathogen": "SARS-CoV-2",
+  "cohort": "Singapore treated outpatients",
+  "setting": "community",
+  "time_since_onset_typical_d": 3,
+  "evidence": "clinically_fitted",
+  "version": "2026-11-18 (scripts-matched)",
+  "source": "Ng TM, Kolappurath Madathil A, et al. Integrated PBPK-PD-VD framework (manuscript, 2026), Tables S2, S3 and S6, with implementation choices from the published simulation scripts (8.BEST7, 10-12.BEST6, 14.BEST7, 4.BEST7/8.BEST6 Owens).",
+  "processes": ["infection", "production", "clearance", "refractory", "acquired_immunity"],
+
+  "pd_target": "production",
+  "pd_target_note": "The drug term multiplies pi (viral production), so a PD set must act on production.",
+
+  "control": {
+    "tBeta": -18,
+    "tPi": 8.3,
+    "tPhi": -12.5,
+    "tRho": -3.6,
+    "delta": 1.24,
+    "m_acq": 4.95,
+    "tau_acq": 9.84,
+    "ke": 4,
+    "c": 15
+  },
+  "omega_vd_sd": { "eta.pi": 0.20 },
+
+  "pd": { "Emax": 0.999, "IC50_nM": 43.6, "hill": 3.16, "MW": 499.5 },
+
+  "bounds_natural": {
+    "m":   [25, 60],
+    "tau": [7, 12],
+    "prf": [30, 80]
+  },
+  "typical": { "m_acq": 25.1, "tau_acq": 11.95, "prf": 79.3 },
+  "omega_imm_var": { "eta.m": 0.96056, "eta.tau": 0.32781 },
+  "kappa": 0.5,
+
+  "incubation": { "median": 4, "sdlog": 0.35 },
+  "readout": {
+    "lod": 1.26,
+    "rebound_threshold": 1.0,
+    "ttn_need_days": 2,
+    "time_max": 22
+  },
+
+  "hosts": [
+    {
+      "id": "HV", "label": "Healthy adults (20–64 y)", "type": "treated",
+      "draws": null, "tau_mult": 1,
+      "state0": { "S": 1e7, "R": 0, "IE": 1e-6, "IP": 0, "V": 97 }, "dt": 0.1,
+      "pbpk_population": "Sim-Chinese Healthy Volunteers", "script": "14.BEST7 / 8.BEST7"
+    },
+    {
+      "id": "Geri", "label": "Older adults (≥65 y)", "type": "treated",
+      "draws": "Geri_effect_draws.rds", "tau_mult": 1,
+      "state0": { "S": 1e7, "R": 0, "IE": 5, "IP": 5, "V": 97 }, "dt": 0.05,
+      "pbpk_population": "Sim-Chinese Geriatric", "script": "10.BEST6 Geri"
+    },
+    {
+      "id": "DM", "label": "Diabetes mellitus", "type": "treated",
+      "draws": "DM_effect_draws.rds", "tau_mult": 1,
+      "state0": { "S": 1e7, "R": 0, "IE": 5, "IP": 5, "V": 97 }, "dt": 0.05,
+      "pbpk_population": "Sim-Chinese", "script": "12.BEST6 DM"
+    },
+    {
+      "id": "CCI", "label": "Charlson index ≥5", "type": "treated",
+      "draws": "CCI_effect_draws.rds", "tau_mult": 1,
+      "state0": { "S": 1e7, "R": 0, "IE": 5, "IP": 5, "V": 97 }, "dt": 0.05,
+      "pbpk_population": "Sim-Chinese", "script": "as DM (no CCI script supplied)"
+    },
+    {
+      "id": "CKD", "label": "Moderate chronic kidney disease", "type": "treated",
+      "draws": "CKD_effect_draws.rds", "tau_mult": 1.1,
+      "state0": { "S": 1e7, "R": 0, "IE": 5, "IP": 5, "V": 97 }, "dt": 0.05,
+      "pbpk_population": "Sim-Renal Impaired_Moderate", "script": "11.BEST6 CKD"
+    }
+  ],
+
+  "phenotypes": {
+    "settings": {
+      "state0": { "S": 1e7, "R": 0, "IE": 5, "IP": 5, "V": 97 }, "dt": 0.05,
+      "script": "4.BEST7 / 8.BEST6 Owens"
+    },
+    "iiv_sd": { "beta": 0.20, "pi_rate": 0.25, "phi": 0.20, "delta": 0.20, "m_acq": 0.25, "tau_acq": 0.25 },
+    "clusters": [
+      { "id": "G1", "label": "G1 · low peak, early clearance",       "beta": 0.8, "pi_rate": 0.6, "phi": 2.0, "delta": 1.0, "m_acq": 1.2, "tau_acq": 0.7 },
+      { "id": "G2", "label": "G2 · higher peak, early clearance",    "beta": 1.2, "pi_rate": 1.3, "phi": 1.0, "delta": 1.0, "m_acq": 1.3, "tau_acq": 0.8 },
+      { "id": "G3", "label": "G3 · late peak, late clearance",       "beta": 0.8, "pi_rate": 1.1, "phi": 0.7, "delta": 1.0, "m_acq": 1.0, "tau_acq": 1.2 },
+      { "id": "G4", "label": "G4 · high peak",                       "beta": 1.6, "pi_rate": 1.7, "phi": 0.8, "delta": 1.0, "m_acq": 1.1, "tau_acq": 1.0 },
+      { "id": "G5", "label": "G5 · late low peak, late clearance",   "beta": 0.6, "pi_rate": 0.7, "phi": 1.0, "delta": 0.9, "m_acq": 0.7, "tau_acq": 1.6 },
+      { "id": "G6", "label": "G6 · high peak, late clearance",       "beta": 1.4, "pi_rate": 1.5, "phi": 0.9, "delta": 1.0, "m_acq": 1.4, "tau_acq": 1.5 }
+    ]
+  },
+
+  "notes": [
+    "Table S2 is labelled log10, but the values are natural logs (eˣ); read as log10 the virus never grows.",
+    "Treated IIV (Ω: m 0.961, τ 0.328) is added on the latent logistic scale, as in the scripts. Because the typical m and τ sit at their bounds, individual m stays ≈25 /day and τ ≈12 days.",
+    "No IIV on prf in the simulations (scripts); the fitted Ω for prf (0.502) is not used.",
+    "Subgroup shifts: pM − 0.5·β_ΔV and pτ + 0.5·β_TTN with one posterior draw per run. All β_ΔV draws are 0, and τ is at its bound, so the shifts are negligible.",
+    "CKD: τ is multiplied by 1.1, as hard-coded in the CKD scripts (not described in the paper).",
+    "Control-model IIV: only eta.pi was estimated; SDlog 0.20 from Table S2 is used until the fitted value is supplied.",
+    "Phenotypes G1–G6 use the control m and τ (4.95, 9.84) × multipliers with within-cluster IIV, and the typical prf, as in the Owens scripts.",
+    "Suppression % and VL at end of treatment are computed from the paper's definitions; the figure scripts were not available."
+  ]
+}

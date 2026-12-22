@@ -1,0 +1,1 @@
+Simulate() did not complete: The licence check has failed. Check that the Simcyp licence is available (licence server or network/VPN, free seats).

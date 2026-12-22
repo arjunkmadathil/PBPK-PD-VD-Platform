@@ -1,0 +1,69 @@
+{
+  "id": "zhang_tcle_immune",
+  "label": "TCL + eclipse phase + immune clearance (Zhang et al. 2023)",
+  "class": "tcle_immune",
+  "pathogen": "SARS-CoV-2",
+  "cohort": "ATACCC UK community contacts (162 patients, 2155 observations)",
+  "setting": "community, early infection",
+  "time_since_onset_typical_d": 0,
+  "evidence": "literature",
+  "version": "2023-10 (Zhang CPT:PSP 12:1450, Table 3 fixed-c,k column)",
+  "source": "Zhang W, et al. SARS-CoV-2 viral dynamic modeling to inform model selection and timing and efficacy of antiviral therapy. CPT Pharmacometrics Syst Pharmacol. 2023;12(10):1450-1460. doi:10.1002/psp4.13022. Equations (3)-(7); parameters from Table 3, the column with c and k fixed (BIC 12,182, the best of the eight models compared in Table 2).",
+  "processes": ["infection", "eclipse", "production", "clearance", "immune_clearance"],
+
+  "pd_target": "infection",
+  "pd_target_note": "The antiviral enters as (1 - eta*H(t)) on beta, i.e. it blocks cell infection. A PD set that acts on viral production is NOT valid with this model.",
+
+  "params": {
+    "R0": 13.74,
+    "delta": 1.04,
+    "phiI": 0.24,
+    "fhalf": 542.46,
+    "rho": 6000,
+    "c_v": 20,
+    "k": 3,
+    "dFe": 0.4,
+    "T0": 133000,
+    "V0": 23.33
+  },
+  "solve": {
+    "subject_params": ["beta", "k", "delta", "rho", "c_v", "phiI", "fhalf", "dFe"],
+    "effect_param": "effinf"
+  },
+
+  "incubation": { "median": 4, "sdlog": 0.35 },
+  "readout": {
+    "lod": 1.4919,
+    "rebound_threshold": 1.0,
+    "ttn_need_days": 2,
+    "time_max": 28
+  },
+
+  "hosts": [
+    {
+      "id": "typical", "label": "Typical patient (fixed effects)", "type": "typical",
+      "draws": null, "tau_mult": 1,
+      "state0": { "Tc": 133000, "I1": 0, "I2": 0.0333333333333333, "V": 23.33, "Fi": 0 },
+      "dt": 0.05,
+      "pbpk_population": null, "script": "Zhang et al. 2023, equations (3)-(7)"
+    }
+  ],
+
+  "phenotypes": { "settings": null, "iiv_sd": null, "clusters": [] },
+
+  "notes": [
+    "Best of the eight models compared in Table 2 (BIC 12,182 against 12,203 for plain TCLE and 12,966 for TCL).",
+    "The immune compartment F increases VIRAL CLEARANCE: the term -phi*F/(F+theta)*V is added to dV/dt. It does not protect target cells and does not reduce production.",
+    "F is produced by productively infected cells at a rate of exactly 1 in equation (7) (dF/dt = I2 - dF*F), which is why no production rate q appears in Table 3.",
+    "beta is not reported directly. It is derived from the paper's own definition of R0 = rho*beta*T0 / (delta*(c + beta*T0 + phi*F0/(F0+theta))) with F0 = 0, giving beta = R0*delta*c / (T0*(rho - R0*delta)).",
+    "FIXED EFFECTS ONLY: no between-patient variability. Table 3's SE and RSE columns are mutually inconsistent (for delta, 0.03/1.05 = 2.9% against a stated RSE of 62.1%), and the footnote defines them only as 'standard error' and 'relative standard error', so no variability can be taken from the paper with confidence.",
+    "Table 3 gives R0 = 13.74 for this column while the Results text states 13.36 for the same quantity; the discrepancy is unexplained in the paper. The table value is used.",
+    "LOD: the paper sets a maximum Ct of 40, and its equation (1) converts Ct to copies/mL as 133.3333*exp((37.933-Ct)/1.418), giving 31.0 copies/mL = 1.49 log10.",
+    "Time 0 is contact (exposure), not symptom onset; the cohort is community contacts followed from exposure.",
+    "Initial conditions from the paper: T = T0, I1 = 0, I2 = 1/30, V = V0, F = 0.",
+    "CHECKED AGAINST THE PAPER: simulated 28-day viral-load AUC is 3.79e7 for the untreated typical patient (paper: 3.9e7) and 3.79e7 for 90% efficacy started after day 4 (paper: 3.7e7), so the equations and parameters reproduce its published simulation.",
+    "90% efficacy from day 1 cuts AUC by 93% here against the 69.9% the paper reports; the paper simulated its age-on-delta covariate model, not the typical patient, so the two are not directly comparable.",
+    "Viral load at a FIXED time is not monotonic in efficacy: blocking infection delays the peak (day 4.3 untreated, 6.0 at 50%, beyond day 28 at 90%), which the paper also reports. Peak height and AUC are the metrics that behave monotonically.",
+    "At 50% efficacy the AUC is essentially unchanged: R0 is 13.74, so halving beta still leaves the epidemic well above threshold and only delays it."
+  ]
+}

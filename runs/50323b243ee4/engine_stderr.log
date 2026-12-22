@@ -1,0 +1,9 @@
+Initialised Simcyp Major Version: 23
+SetWorkspace Succeeded
+Warning messages:
+1: package 'R.utils' was built under R version 4.5.2 
+2: package 'R.oo' was built under R version 4.5.2 
+3: package 'R.methodsS3' was built under R version 4.5.2 
+4: package 'XML' was built under R version 4.5.2 
+5: In Simulate(database = db) :
+  Simcyp engine error:  The licence check has failed

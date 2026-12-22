@@ -1,0 +1,14 @@
+{
+  "workspace": "C:/Users/mprgadmin/OneDrive/Desktop/AKM/Shiny App for Paxlovid PBPK/pksimmodels/ritonavir_core/Ritonavir-R1-additions-Paxlovid ritonavir 100mg BID 5d.pkml",
+  "label": "",
+  "drug": "paxlovid",
+  "engine": "pksim",
+  "pop": {
+    "population": "Asian_Tanaka_1996",
+    "n": 10,
+    "age_min": 20,
+    "age_max": 64,
+    "prop_female": 0.5,
+    "seed": 1
+  }
+}

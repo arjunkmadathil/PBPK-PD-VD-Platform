@@ -1,0 +1,10 @@
+19:04:57 ospsuite 13.0.1.9023, rSharp 2.0.0.9003 
+19:04:57 Loading Ritonavir-R1-additions-Paxlovid ritonavir 100mg BID 5d.pkml 
+19:05:04 Protocol: 10 x 100 mg, tau 12 h, to 168 h 
+19:05:04 Applying 5 declared patch(es) 
+19:05:05 Building a Asian_Tanaka_1996 population: 10 subject(s), age 20-64 y, 50% female, seed 1 
+19:05:21 Population built: Asian_Tanaka_1996, PK-Sim virtual population, n = 10, age 20-64 y, 50% female, seed 1 
+19:05:21 SIMULATING 1 output(s) over 10 subject(s) 
+19:07:54 Simulation finished in 153 s 
+19:07:54 Converting to hours and mg/L 
+19:07:55 DONE 

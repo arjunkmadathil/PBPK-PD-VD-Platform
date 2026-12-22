@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# Never commit these. Several are here as a safety net rather than because the
+# repository contains them: a secret committed once stays in git history even
+# after it is deleted, so the cheap defence is to exclude the whole shape.
+# ---------------------------------------------------------------------------
+
+# Credentials and environment
+.Renviron
+.Renviron.*
+.Rprofile.local
+*.env
+.env*
+*_secret*
+*apikey*
+*api_key*
+
+# Simcyp Simulator artefacts: licensed software. Workspaces and the engine's
+# SQLite outputs are not redistributable; see the Simcyp licence.
+*.wksz
+*.wksx
+*.db
+*.db-journal
+pksimmodels/
+RX*/
+
+# Manuscript and submission material (copyright sits with the journal once
+# accepted; pre-prints belong on a preprint server, not here)
+*.docx
+*.doc
+AVR_Package/
+toupload/
+
+# Large raw simulation output
+runs/**/simulation.db
+runs/**/*.db
+
+# R session noise
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+renv/library/
+renv/staging/
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PBPK-PD-VD platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c3d6"/>
+      <stop offset="1" stop-color="#1f5fd6"/>
+    </linearGradient>
+    <clipPath id="capL"><rect x="-11" y="-5" width="11" height="10"/></clipPath>
+  </defs>
+  <!-- rounded-square badge -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.3" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.2"/>
+
+  <!-- two-tone capsule (nirmatrelvir / ritonavir), upper left -->
+  <g transform="translate(20 18) rotate(-35)">
+    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#ffffff" fill-opacity=".30"/>
+    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#ffffff" clip-path="url(#capL)"/>
+    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+
+  <!-- virus particle, upper right -->
+  <g transform="translate(45 18)" stroke="#ffffff" stroke-linecap="round">
+    <circle r="5.4" fill="#ffffff" fill-opacity=".18" stroke-width="1.7"/>
+    <g stroke-width="1.5">
+      <path d="M0 -5.4 V-8.2 M0 5.4 V8.2 M-5.4 0 H-8.2 M5.4 0 H8.2"/>
+      <path d="M3.8 -3.8 L5.8 -5.8 M-3.8 3.8 L-5.8 5.8 M3.8 3.8 L5.8 5.8 M-3.8 -3.8 L-5.8 -5.8"/>
+    </g>
+    <g fill="#ffffff" stroke="none">
+      <circle cx="0" cy="-8.8" r="1.25"/><circle cx="0" cy="8.8" r="1.25"/><circle cx="-8.8" cy="0" r="1.25"/><circle cx="8.8" cy="0" r="1.25"/>
+      <circle cx="6.2" cy="-6.2" r="1.15"/><circle cx="-6.2" cy="6.2" r="1.15"/><circle cx="6.2" cy="6.2" r="1.15"/><circle cx="-6.2" cy="-6.2" r="1.15"/>
+    </g>
+  </g>
+
+  <!-- concentration-time curve in the lower half, with its baseline -->
+  <path d="M10 51 C13.5 39, 17.5 36.5, 21.5 38.5 S33 47, 54 49" fill="none" stroke="#ffffff"
+        stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M10 53.5 H54" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="21.5" cy="38.5" r="1.8" fill="#ffffff"/>
+</svg>

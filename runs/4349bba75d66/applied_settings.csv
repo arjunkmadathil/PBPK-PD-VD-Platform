@@ -1,0 +1,16 @@
+"setting","set_ok","engine_value","patch_from","patch_to"
+"pksim_model",TRUE,"Ritonavir-R1-additions-Paxlovid ritonavir 100mg BID 5d.pkml",NA,NA
+"dose_mg",TRUE,"100",NA,NA
+"tau_h",TRUE,"12",NA,NA
+"n_doses",TRUE,"10",NA,NA
+"duration_h",TRUE,"168",NA,NA
+"population",TRUE,"Asian_Tanaka_1996",NA,NA
+"population_subjects",TRUE,"10",NA,NA
+"population_seed",TRUE,"1",NA,NA
+"population_age_y",TRUE,"30.94 to 60.24 drawn (20 to 64 requested)",NA,NA
+"population_female",TRUE,"5 of 10 drawn (50% requested)",NA,NA
+"patch: Ritonavir|P-gp-fitted|kcat",TRUE,"0.7","0.7","0.7"
+"patch: Neighborhoods|Bone_int_Bone_cell|Ritonavir|P (interstitial->intracellular)",TRUE,"1e-05","1e-05","1e-05"
+"patch: Neighborhoods|Fat_int_Fat_cell|Ritonavir|P (interstitial->intracellular)",TRUE,"1e-05","1e-05","1e-05"
+"patch: Neighborhoods|Muscle_int_Muscle_cell|Ritonavir|P (interstitial->intracellular)",TRUE,"1e-05","1e-05","1e-05"
+"patch: Neighborhoods|Skin_int_Skin_cell|Ritonavir|P (interstitial->intracellular)",TRUE,"1e-05","1e-05","1e-05"

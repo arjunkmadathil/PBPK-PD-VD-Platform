@@ -1,0 +1,9 @@
+{
+  "pbpk_run_dir": "runs/2f28e413e48a",
+  "host": "Geri",
+  "day_after_onset": 3,
+  "trt_len_days": 5,
+  "n": 1000,
+  "seed": 2025,
+  "label": ""
+}

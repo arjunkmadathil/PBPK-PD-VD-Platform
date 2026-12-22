@@ -1,0 +1,18 @@
+{
+  "workspace": "C:/Users/mprgadmin/OneDrive/Desktop/AKM/Shiny App for Paxlovid PBPK/GenC1.Paxlovid_FO_HV_300mg_BD__1000__new_10K.wksz",
+  "population_file": "Sim-Chinese Paediatric.lbrz",
+  "label": "",
+  "n_trials": 1,
+  "n_per_trial": 1,
+  "seed": 1,
+  "age_min": 20,
+  "age_max": 64,
+  "prop_female": 0.5,
+  "sub_dose": 300,
+  "sub_tau": 12,
+  "sub_ndoses": 10,
+  "inh_dose": 100,
+  "inh_tau": 12,
+  "inh_ndoses": 10,
+  "duration": 156
+}
