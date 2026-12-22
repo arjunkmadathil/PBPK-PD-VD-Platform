@@ -10,29 +10,16 @@ type: software
 version: "3.0.0"
 date-released: "2026-12-23"
 license: MIT
-repository-code: "https://github.com/arjunkm147/pbpk-pd-vd-platform"
+repository-code: "https://github.com/arjunkmadathil/PBPK-PD-VD-Platform"
 
-# Add once the Zenodo deposit has a reserved DOI:
-# doi: "10.5281/zenodo.XXXXXXX"
-
-# ---------------------------------------------------------------------------
-# Author order and affiliations as on the manuscript title page.
+# Author order follows the manuscript title page.
 # Ng and Kolappurath Madathil are joint first authors.
-#
-# ORCIDs are the only field still missing -- add them for whoever has one and
-# delete the orcid line for whoever does not. Zenodo imports these.
-#
-# CONFIRM the family/given split for "Grace Hoo Si Ru" -- taken here as family
-# Hoo, given Grace Si Ru. It decides how the name renders in every citation.
-# ---------------------------------------------------------------------------
 authors:
   - family-names: "Ng"
     given-names: "Tat Ming"
-    orcid: "https://orcid.org/[ORCID]"
     affiliation: "Department of Pharmacy and Pharmaceutical Sciences, National University of Singapore, Singapore; Division of Pharmacy, Tan Tock Seng Hospital, Singapore"
   - family-names: "Kolappurath Madathil"
     given-names: "Arjun"
-    orcid: "https://orcid.org/[ORCID]"
     affiliation: "Department of Pharmacy and Pharmaceutical Sciences, National University of Singapore, Singapore"
   - family-names: "Hoo"
     given-names: "Grace Si Ru"
@@ -52,7 +39,6 @@ authors:
   - family-names: "Chan"
     given-names: "Eric Chun Yong"
     email: "phaccye@nus.edu.sg"
-    orcid: "https://orcid.org/[ORCID]"
     affiliation: "Department of Pharmacy and Pharmaceutical Sciences, National University of Singapore, Singapore"
 
 contact:
@@ -68,7 +54,6 @@ preferred-citation:
     An Integrated PBPK-Pharmacodynamic-Viral Dynamics Platform
   journal: "Antiviral Research"
   year: 2026
-  doi: "[PAPER DOI ON ACCEPTANCE]"
   authors:
     - family-names: "Ng"
       given-names: "Tat Ming"
